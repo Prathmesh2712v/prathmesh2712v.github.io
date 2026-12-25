@@ -107,7 +107,7 @@ export function Contact() {
     'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[15px] text-white placeholder:text-mute/70 outline-none transition-colors focus:border-flame/70 focus:bg-white/[0.05]'
 
   return (
-    <section ref={section} id="contact" className="relative section-top overflow-hidden bg-ink pb-12">
+    <section ref={section} id="contact" className="relative section-top overflow-clip bg-ink pb-12">
       <div className="pointer-events-none absolute -left-64 top-1/4 h-[760px] w-[760px] bg-[radial-gradient(closest-side,rgba(255,59,31,0.13),rgba(255,59,31,0.05)_45%,transparent)]" />
       {/* the glow is taller than the section: fade it out so it doesn't end in a hard line above the footer */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-ink to-transparent" />
