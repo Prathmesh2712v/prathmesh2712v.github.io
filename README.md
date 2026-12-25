@@ -68,4 +68,4 @@ On scroll the name and photo break into dust, which flies across and writes the 
 - Three.js is lazy-loaded; canvases stop rendering when offscreen.
 - `prefers-reduced-motion`: no Lenis, no intro sequence, no dust transition, static portrait, no autoplay in the arcade.
 - No WebGL: an SVG stand-in for the 3D core.
-- The contact form has no backend; it opens Gmail compose in a new tab with the message filled in.
+- The contact form sends through [Web3Forms](https://web3forms.com), which forwards each message to the inbox behind `formKey` in `src/data/profile.ts`. The key is meant to be public. With an empty key, the form opens Gmail with the message filled in.

@@ -11,6 +11,9 @@ export const profile = {
   location: 'Vadgaon Bk., Pune',
   basedIn: 'Pune, India',
   email: 'prathmeshshinde167@gmail.com',
+  // Web3Forms access key of the inbox that receives the contact form. It is meant to be public.
+  // While it is empty, the form opens Gmail with the message filled in.
+  formKey: '68ea08a8-6c2b-46aa-bf89-1ffb6f76deab' as string,
   availability: 'Available for full-time opportunities',
   focus: 'Full stack · Edge AI · Computer vision',
   resumeUrl: '/media/Prathmesh_Shinde_Resume.pdf',

@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { gsap, useGSAP } from '../lib/gsap'
 import { profile } from '../data/profile'
+import { sendMessage } from '../lib/sendMessage'
 import { SectionLabel } from '../components/ui/SectionLabel'
 import { Chrome } from '../components/ui/Chrome'
 import { useReducedMotion } from '../hooks/useMediaQuery'
@@ -25,11 +26,18 @@ const gmailCompose = (subject = '', body = '') =>
   (subject ? `&su=${encodeURIComponent(subject)}` : '') +
   (body ? `&body=${encodeURIComponent(body)}` : '')
 
+const mailto = (subject: string, body: string) =>
+  `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+
+const EMPTY = { name: '', email: '', message: '' }
+type Status = 'idle' | 'sending' | 'sent' | 'failed'
+
 export function Contact() {
   const section = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
   const [copied, setCopied] = useState(false)
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [form, setForm] = useState(EMPTY)
+  const [status, setStatus] = useState<Status>('idle')
 
   useGSAP(
     () => {
@@ -52,13 +60,48 @@ export function Contact() {
     }
   }
 
-  // No backend: the form opens a pre-filled Gmail compose tab in the current browser.
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
-    const subject = `Portfolio enquiry from ${form.name}`
-    const body = `${form.message}\n\n— ${form.name} (${form.email})`
-    window.open(gmailCompose(subject, body), '_blank', 'noopener')
+  // the same message as a normal email, for visitors who prefer that or when sending fails
+  const subject = form.name ? `Portfolio message from ${form.name}` : 'Portfolio message'
+  const body = form.message && `${form.message}\n\n${[form.name, form.email].filter(Boolean).join(', ')}`
+
+  const edit = (part: Partial<typeof EMPTY>) => {
+    setForm({ ...form, ...part })
+    if (status !== 'sending') setStatus('idle')
   }
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (status === 'sending') return
+    const el = e.currentTarget
+    const message = { name: form.name.trim(), email: form.email.trim(), message: form.message.trim() }
+    if (!message.name || !message.message) {
+      // only spaces: empty the field, so the browser points at it
+      setForm(message)
+      requestAnimationFrame(() => el.reportValidity())
+      return
+    }
+    if (!profile.formKey) {
+      window.open(gmailCompose(subject, body), '_blank', 'noopener')
+      return
+    }
+    setStatus('sending')
+    const sent = await sendMessage(profile.formKey, message, new FormData(el).has('botcheck'))
+    if (sent) setForm(EMPTY)
+    setStatus(sent ? 'sent' : 'failed')
+  }
+
+  const direct = Boolean(profile.formKey)
+  const link = 'text-soft underline decoration-white/30 underline-offset-2 hover:text-white'
+  const gmail = (
+    <a href={gmailCompose(subject, body)} target="_blank" rel="noreferrer" className={link}>
+      Gmail
+    </a>
+  )
+  const mailApp = (
+    <a href={mailto(subject, body)} className={link}>
+      mail app
+    </a>
+  )
 
   const field =
     'w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-[15px] text-white placeholder:text-mute/70 outline-none transition-colors focus:border-flame/70 focus:bg-white/[0.05]'
@@ -160,8 +203,10 @@ export function Contact() {
                     name="name"
                     autoComplete="name"
                     placeholder="Your name"
+                    maxLength={100}
+                    readOnly={status === 'sending'}
                     value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    onChange={(e) => edit({ name: e.target.value })}
                     className={field}
                   />
                 </label>
@@ -173,8 +218,10 @@ export function Contact() {
                     name="email"
                     autoComplete="email"
                     placeholder="Your email"
+                    maxLength={200}
+                    readOnly={status === 'sending'}
                     value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    onChange={(e) => edit({ email: e.target.value })}
                     className={field}
                   />
                 </label>
@@ -186,22 +233,37 @@ export function Contact() {
                   name="message"
                   rows={4}
                   placeholder="What are you building?"
+                  maxLength={5000}
+                  readOnly={status === 'sending'}
                   value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  onChange={(e) => edit({ message: e.target.value })}
                   className={`${field} resize-none`}
                 />
               </label>
+              {/* visitors never see this box; a program that fills in every field gives itself away */}
+              <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+              {/* aria-disabled, not disabled: a disabled button would drop the keyboard focus */}
               <button
                 type="submit"
-                className="w-full rounded-xl bg-white py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-flame hover:text-white"
+                aria-disabled={status === 'sending'}
+                className="w-full rounded-xl bg-white py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-flame hover:text-white aria-disabled:cursor-progress aria-disabled:bg-white/60 aria-disabled:text-ink"
               >
-                Compose in Gmail
+                {!direct ? 'Compose in Gmail' : status === 'sending' ? 'Sending…' : status === 'sent' ? 'Message sent ✓' : 'Send message'}
               </button>
-              <p className="text-center text-xs text-mute">
-                Opens Gmail in a new tab with the message filled in. Prefer a desktop mail app?{' '}
-                <a href={`mailto:${profile.email}`} className="text-soft underline decoration-white/30 underline-offset-2 hover:text-white">
-                  Use mail app
-                </a>
+              <p role="status" className="min-h-8 text-center text-xs text-mute sm:min-h-4">
+                {!direct ? (
+                  <>Opens Gmail in a new tab with the message filled in. You can also use your {mailApp}.</>
+                ) : status === 'sent' ? (
+                  <span className="text-white">Thank you. Your message was sent to my inbox.</span>
+                ) : status === 'failed' ? (
+                  <>
+                    <span className="text-flame">Your message may not have been sent.</span> Your text is still here: try again, or use {gmail} or your {mailApp}.
+                  </>
+                ) : (
+                  <>
+                    Sent to my inbox through Web3Forms. You can also use {gmail} or your {mailApp}.
+                  </>
+                )}
               </p>
             </form>
           </div>
