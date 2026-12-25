@@ -1,0 +1,237 @@
+@import 'tailwindcss';
+
+/* Hero texts in the bottom corners. Same query as WIDE in lib/heroLayout.ts. */
+@custom-variant wide {
+  @media (min-width: 1024px), (orientation: landscape) and (max-height: 600px) {
+    @slot;
+  }
+}
+
+@theme {
+  --color-ink: #050505;
+  --color-ink-2: #0b0b0c;
+  --color-ink-3: #121214;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-mute: #8b8b93;
+  --color-soft: #c9c9cf;
+  --color-ember: #ff3b1f;
+  --color-flame: #ff7a2f;
+  --color-gold: #ffb347;
+
+  --font-display: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Space above and below every section. The top gets more: links stop at a section's
+   edge, and the fixed nav covers its first 64 to 72 px. */
+@utility section-top {
+  padding-top: 5.75rem;
+  @media (width >= 48rem) {
+    padding-top: 7rem;
+  }
+}
+@utility section-end {
+  padding-bottom: 2.5rem;
+  @media (width >= 48rem) {
+    padding-bottom: 3.5rem;
+  }
+}
+
+@layer base {
+  :root {
+    --chrome-grad: linear-gradient(178deg, #ffffff 0%, #f3f3f6 30%, #b9b9c2 47%, #ffffff 53%, #d9d9df 70%, #8e8e98 100%);
+  }
+  html {
+    background: var(--color-ink);
+    color: #f4f4f5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped,
+  html.intro-playing,
+  html.menu-open {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    /* clip, not hidden: hidden can turn body into a scroll container and break the sticky hero */
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-flame);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img {
+    user-select: none;
+  }
+  input:-webkit-autofill,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px #141416 inset;
+    caret-color: #fff;
+    transition: background-color 9999s;
+  }
+}
+
+/* ---------- Chrome / extruded display text ---------- */
+.chrome {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  color: transparent;
+  background: var(--chrome-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* Extrusion without CSS filters: a dark copy with stacked text-shadows sits
+   behind the gradient face. (drop-shadow filters on clipped, animated text
+   tear into tiles in Chromium.) Markup: <span class="chrome-3d" data-text="X"><span class="chrome">X</span></span> */
+.chrome-3d {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.chrome-3d::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #1f1f24;
+  white-space: inherit;
+  text-shadow:
+    0 0.012em 0 #5d5d66,
+    0 0.024em 0 #46464e,
+    0 0.036em 0 #33333a,
+    0 0.048em 0 #25252a,
+    0 0.06em 0 #1b1b1f,
+    0 0.1em 0.12em rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}
+.chrome-3d > .chrome {
+  position: relative;
+  display: inline;
+  /* negative tracking makes the box narrower than the glyph, which would clip
+     the gradient on round letters (S, D, O) */
+  padding-right: 0.05em;
+  margin-right: -0.05em;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+.chrome-flat {
+  color: #f4f4f5;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.ember-gradient {
+  background: linear-gradient(95deg, var(--color-ember) 0%, var(--color-flame) 55%, var(--color-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+/* split-text masks */
+/* Reveal mask. Padding (cancelled by negative margins) leaves room for glyph
+   overhang from tight letter-spacing and for the chrome extrusion below. */
+.split-line {
+  display: block;
+  overflow: hidden;
+  padding: 0 0.08em 0.16em;
+  margin: 0 -0.08em -0.16em;
+}
+.split-word,
+.split-char {
+  display: inline-block;
+}
+
+/* Hero to Intro (sections/Opening.tsx). While it moves, a canvas stands in for
+   the name and the photo. */
+.dust-scene > canvas {
+  visibility: hidden;
+}
+.dust-scene[data-phase='moving'] > canvas {
+  visibility: visible;
+}
+.dust-scene[data-phase='moving'][data-early] > canvas {
+  animation: dust-early 0.35s ease-out;
+}
+.dust-scene[data-phase='moving'] [data-hero-figure],
+.dust-scene[data-phase='intro'] [data-hero-layer] {
+  visibility: hidden;
+}
+.dust-scene[data-phase='hero'] .marquee-track {
+  animation-play-state: paused;
+}
+/* its own layer while it moves and fades: repainting this large gradient every frame drops frames */
+.dust-scene[data-phase='moving'] [data-hero-light] {
+  will-change: transform, opacity;
+}
+@keyframes dust-early {
+  from {
+    opacity: 0;
+  }
+}
+
+.marquee-track {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.marquee-paused .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
