@@ -108,6 +108,7 @@ export function Projects() {
                 </button>
                 <div
                   id={`proj-${p.slug}`}
+                  inert={!isOpen} // the Tab key and screen readers skip closed projects
                   className={`grid transition-[grid-template-rows,opacity] duration-700 ease-[var(--ease-expo)] ${
                     isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
                   }`}
