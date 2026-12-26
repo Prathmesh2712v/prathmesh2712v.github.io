@@ -30,9 +30,9 @@ def robot(loc=(0, 0, 0), rot=0, aim_at=(.05, -.70, .03), wheel_z=lambda x, y: 0)
             tube('hose', [(ix - sx * .200, y, .232 + dz), (ix - sx * .215, y * .97, .285 + dz), (ix - sx * .16, y * .80, .45), (ix - sx * .20, y * .62, Z + .02), (sx * .24, y * .5, Z + .06)], .0085, blk, R)
     # electronics case
     B = empty('case', (0, .03, Z + .048), parent=R); rbox('case_low', (.60, .80, .135), .035, .010, wh, parent=B, seg=8, bseg=4); rbox('case_gap', (.585, .785, .02), .03, .002, blk, (0, 0, .130), parent=B); rbox('case_lid', (.61, .81, .050), .038, .014, org, (0, 0, .144), parent=B, seg=8, bseg=4)
-    plane('print_a', .27, .0675, picture('dec', 'trunna.png', .4, alpha=True), (0, -.4008, .066), (rad(90), 0, 0), B); plane('print_b', .32, .08, bpy.data.materials['dec'], (-.3008, .0, .068), (rad(90), 0, rad(-90)), B); plane('print_c', .32, .08, bpy.data.materials['dec'], (.3008, .0, .068), (rad(90), 0, rad(90)), B)
+    plane('print_a', .27, .0675, picture('dec', 'truuna.png', .4, alpha=True), (0, -.4008, .066), (rad(90), 0, 0), B); plane('print_b', .28, .07, bpy.data.materials['dec'], (-.3008, .125, .068), (rad(90), 0, rad(-90)), B); plane('print_c', .28, .07, bpy.data.materials['dec'], (.3008, .125, .068), (rad(90), 0, rad(90)), B)
     for s in (-1, 1):
-        for i in range(7): rbox('vent', (.004, .034, .006), .002, 0, blk, (s * .300, .235 + i * .0, .030 + i * .013), parent=B)
+        for i in range(7): rbox('vent', (.004, .034, .006), .002, 0, blk, (s * .300, .335, .022 + i * .011), parent=B)
         for y in (-.30, .30): rbox('latch', (.012, .035, .045), .003, .002, st, (s * .306, y, .118), parent=B)
     cyl('stop_base', .030, .020, mat('yel', (.85, .55, .02), .4), .003, parent=B, loc=(.215, -.335, .193)); cyl('stop', .021, .022, mat('red', (.62, .02, .015), .3, coat=.4), .008, parent=B, loc=(.215, -.335, .213))
     # solar panel on four posts

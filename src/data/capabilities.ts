@@ -28,7 +28,7 @@ export const capabilities: Capability[] = [
     id: '03',
     title: 'Robotics',
     summary:
-      'Vision systems that drive actuators: finding each weed root, converting pixels to millimetres with ArUco calibration, and aiming a laser for the TRUNNA weed remover robot.',
+      'Vision systems that drive actuators: finding each weed root, converting pixels to millimetres with ArUco calibration, and aiming a laser for the TRUUNA weed remover robot.',
     proof: '17-class YOLOv8m-seg · crop + 16 Maharashtra weed species',
     tools: ['YOLOv8-seg', 'ArUco', 'OpenCV', 'Raspberry Pi 5'],
   },

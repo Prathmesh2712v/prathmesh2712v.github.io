@@ -67,7 +67,7 @@ def leaf_tex():
     im.filter(ImageFilter.GaussianBlur(1.6)).save(OUT + '/leaf.png'); b.filter(ImageFilter.GaussianBlur(7)).save(OUT + '/leaf_bump.png')
 leaf_tex()
 def decals():
-    im = Image.new('RGBA', (1200, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.text((600, 150), 'TRUNNA', font=font(230), fill=(24, 26, 30, 255), anchor='mm'); im.save(OUT + '/trunna.png')
+    im = Image.new('RGBA', (1200, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.text((600, 150), 'TRUUNA', font=font(230), fill=(24, 26, 30, 255), anchor='mm'); im.save(OUT + '/truuna.png')
     im = Image.new('RGB', (600, 560), (240, 178, 12)); d = ImageDraw.Draw(im); k = (18, 18, 18); d.polygon(((300, 40), (560, 480), (40, 480)), outline=k, width=30); d.ellipse((262, 288, 338, 364), fill=k)
     for i in range(16):
         a = i * math.pi / 8; r = 118 if i % 2 == 0 else 84; d.line((300 + 48 * math.cos(a), 326 + 48 * math.sin(a), 300 + r * math.cos(a), 326 + r * math.sin(a)), fill=k, width=9)

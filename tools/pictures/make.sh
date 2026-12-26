@@ -2,12 +2,12 @@
 # Rebuilds the project pictures from 3D scenes. Every screen, person and object in them is invented or modelled; there are no photos in the frame.
 #
 # usage: BLENDER=<blender 4.5> PLAYWRIGHT=<folder that contains node_modules/playwright-core> CHROME=<chrome or chromium> tools/pictures/make.sh [name…]
-# names: erp kiosk panel llm vision trunna robot pos table mirror (all of them when left out)
+# names: erp kiosk panel llm vision truuna robot pos table mirror (all of them when left out)
 #
 # Needs python3 with Pillow. The first run downloads about 1.5 GB into tools/pictures/work (not part of the repository). One picture takes 5 to 15 minutes on a small laptop.
 set -e
 cd "$(dirname "$0")"; SRC=$PWD; export WORK=${WORK:-$SRC/work}; SITE=$(cd ../.. && pwd); mkdir -p "$WORK"/{tex,out}
-NAMES=${*:-erp kiosk panel llm vision trunna robot pos table mirror}
+NAMES=${*:-erp kiosk panel llm vision truuna robot pos table mirror}
 render() { nice "$BLENDER" -b --factory-startup -P "$SRC/$1.py" ${2:+-- $2} | grep -E "Error|RENDERED" ; }
 screen() { node "$SRC/shoot.mjs" "$SITE" "$SRC/screens.html" "$WORK/tex" "$@"; }                  # sample app screen as a picture
 jpg() { python3 -c "import sys; from PIL import Image, ImageEnhance; ImageEnhance.Brightness(Image.open(sys.argv[1]).convert('RGB')).enhance(float(sys.argv[3])).save(sys.argv[2], quality=93)" "$WORK/out/$1.png" "$WORK/tex/$2.jpg" "${3:-1}"; }

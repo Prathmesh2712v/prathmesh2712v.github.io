@@ -67,7 +67,7 @@ export const featured: Project[] = [
     title: 'Control Panel',
     tagline: 'Unified customer, licence & device management',
     description:
-      'Central server where the office onboards customers, issues and renews licences, and starts or stops devices for every product: Dairy POS, Attendance and the Trunnaa robot.',
+      'Central server where the office onboards customers, issues and renews licences, and starts or stops devices for every product: Dairy POS, Attendance and the TRUUNA robot.',
     points: [
       'Device heartbeats secured with per-device licence keys (bcrypt-hashed) and an HMAC-signed offline lease so shops keep working offline.',
       'JWT admin login, paginated REST API and web dashboard.',
@@ -118,11 +118,11 @@ export const selected: Project[] = [
     imageAlt: 'Laptop showing camera clips found for “person holding a coffee”, next to a security camera and a small AI computer',
   },
   {
-    slug: 'trunna',
+    slug: 'truuna',
     index: '02',
     category: 'Robotics · Vision',
     title: 'Weed Detection Laser Robot',
-    tagline: 'TRUNNA vision system',
+    tagline: 'TRUUNA vision system',
     description:
       'Trained YOLO models to tell weeds from crops on real field datasets, reaching 93% detection accuracy, then extended to one 17-class YOLOv8m segmentation model (crop + 16 Maharashtra weed species).',
     points: [
@@ -130,7 +130,7 @@ export const selected: Project[] = [
       "Finds each weed's root, converts pixels to millimetres with ArUco marker calibration, and aims the laser.",
     ],
     tech: ['PyTorch', 'YOLOv8-seg', 'OpenCV', 'ONNX', 'Hailo DFC', 'Raspberry Pi 5'],
-    image: 'trunna',
+    image: 'truuna',
     imageAlt: 'Four-wheeled field robot aiming a red laser at a weed between two crop rows',
     extraImage: { image: 'robot', imageAlt: 'Test bench: laptop with crops and weeds outlined from above, next to a seed tray under a small camera' },
   },
