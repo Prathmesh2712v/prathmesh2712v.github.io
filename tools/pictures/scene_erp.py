@@ -1,0 +1,11 @@
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rooms import *
+start(); world('brown_photostudio_02', .16, 150)
+shell(back=2.5); desk(pbr('wood', 'wood_table_worn', 1.0, rough=.95, coat=.12, coat_rough=.3, bright=1.15)); cabinet((.62, 2.2)); window((-1.08, 2.46, .62), (1.15, 1.35), 46, 6200, 4.5)
+books(0, 17, (.05, 2.2, TOP)); books(50, 58, (1.35, 2.2, TOP)); table_lamp((.86, 2.15, TOP), 7, 1.15); asset('pachira_aquatica_01', lambda n: n.endswith('_b'), (-.30, 2.05, FLOOR + .30), (0, 0, 2), 1.25)
+lathe('floor_pot', [(0, 0), (.13, 0), (.17, .3), (.16, .3), (.15, .26), (0, .26)], mat('pot', (.42, .40, .37), .7), loc=(-.30, 2.05, FLOOR + .04))
+laptop('screen_erp.png', 103, 'grey', 1.22, rot=-9)
+mug((.268, .20, 0), 35); notebook(loc=(-.305, -.045, 0), rot=14); asset('potted_plant_04', None, (-.325, .43, 0), (0, 0, 1), .95)
+area((-1.5, -.2, .9), (0, .15, .05), (.9, 1.3), 24, 6000, 'window_left'); area((1.4, 1.2, .8), (.25, .2, .05), .3, 5, 2800, 'lamp_right')
+camera((.135, -.60, .205), (.0, .12, .108), 55, 9, focus=(0, .13, .12))
+render('erp', (1600, 1040), 110, noise=.025)

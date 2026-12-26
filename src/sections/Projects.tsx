@@ -17,6 +17,9 @@ import { ProjectVisual } from '../components/ui/ProjectVisual'
 import { Arrow } from '../components/ui/Arrow'
 import { useIsTouch, useReducedMotion } from '../hooks/useMediaQuery'
 
+// How wide the pictures are in an opened project, so that the browser loads the right file.
+const ROW_PICTURE = '(min-width: 1400px) 694px, (min-width: 1024px) 47vw, 92vw'
+
 export function Projects() {
   const section = useRef<HTMLElement>(null)
   const preview = useRef<HTMLDivElement>(null)
@@ -114,44 +117,49 @@ export function Projects() {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="grid gap-8 pb-12 md:ml-[6rem] md:grid-cols-12 md:gap-12">
-                      <div className="md:col-span-5">
-                        <ProjectVisual project={p} sizes="(min-width: 768px) 38vw, 92vw" />
-                        {p.extraImage && <ProjectVisual project={p.extraImage} sizes="(min-width: 768px) 38vw, 92vw" className="mt-4" />}
+                    {/* one picture: wide on the left, text beside it; two pictures: side by side, text below in two columns */}
+                    <div className="grid gap-8 pb-12 md:ml-[6rem] lg:grid-cols-12 lg:gap-12">
+                      <div className={p.extraImage ? 'grid gap-4 lg:col-span-12 lg:grid-cols-2' : 'lg:col-span-7'}>
+                        <ProjectVisual project={p} sizes={ROW_PICTURE} />
+                        {p.extraImage && <ProjectVisual project={p.extraImage} sizes={ROW_PICTURE} />}
                       </div>
-                      <div className="md:col-span-7">
-                        <p className="mono-label md:hidden">
-                          {p.category}
-                          {p.isFeatured && <span className="text-flame"> · Featured</span>}
-                        </p>
-                        <p className="mt-3 text-[15px] leading-relaxed text-soft md:mt-0 md:text-lg">{p.description}</p>
-                        {p.points && (
-                          <ul className="mt-5 space-y-2.5">
-                            {p.points.map((pt) => (
-                              <li key={pt} className="flex gap-3 text-sm leading-relaxed text-mute">
-                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ember" />
-                                {pt}
+                      <div className={p.extraImage ? 'lg:col-span-12 lg:grid lg:grid-cols-2 lg:gap-12' : 'lg:col-span-5'}>
+                        <div>
+                          <p className="mono-label md:hidden">
+                            {p.category}
+                            {p.isFeatured && <span className="text-flame"> · Featured</span>}
+                          </p>
+                          <p className="mt-3 text-[15px] leading-relaxed text-soft md:mt-0 md:text-lg">{p.description}</p>
+                        </div>
+                        <div>
+                          {p.points && (
+                            <ul className={`mt-5 space-y-2.5 ${p.extraImage ? 'lg:mt-1' : ''}`}>
+                              {p.points.map((pt) => (
+                                <li key={pt} className="flex gap-3 text-sm leading-relaxed text-mute">
+                                  <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-ember" />
+                                  {pt}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          <ul className="mt-6 flex flex-wrap gap-1.5">
+                            {p.tech.map((t) => (
+                              <li key={t} className="rounded-md bg-white/[0.05] px-2.5 py-1 font-mono text-[10.5px] text-soft">
+                                {t}
                               </li>
                             ))}
                           </ul>
-                        )}
-                        <ul className="mt-6 flex flex-wrap gap-1.5">
-                          {p.tech.map((t) => (
-                            <li key={t} className="rounded-md bg-white/[0.05] px-2.5 py-1 font-mono text-[10.5px] text-soft">
-                              {t}
-                            </li>
-                          ))}
-                        </ul>
-                        {p.isFeatured && (
-                          <button
-                            type="button"
-                            onClick={() => scrollTo(`#feature-${p.slug}`, -110)}
-                            className="group mt-7 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-white"
-                          >
-                            <span className="border-b border-ember pb-1">Full case study</span>
-                            <span className="text-ember transition-transform group-hover:-translate-y-0.5">↑</span>
-                          </button>
-                        )}
+                          {p.isFeatured && (
+                            <button
+                              type="button"
+                              onClick={() => scrollTo(`#feature-${p.slug}`, -110)}
+                              className="group mt-7 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-white"
+                            >
+                              <span className="border-b border-ember pb-1">Full case study</span>
+                              <span className="text-ember transition-transform group-hover:-translate-y-0.5">↑</span>
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>

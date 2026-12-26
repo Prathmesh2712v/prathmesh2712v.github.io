@@ -5,14 +5,13 @@ import { useIsTouch, useReducedMotion } from '../../hooks/useMediaQuery'
 type Props = {
   project: Pick<Project, 'image' | 'imageAlt'>
   tilt?: boolean
-  /** `sizes` hint so phones fetch the 640px file. */
+  /** `sizes` hint: how wide the picture is shown, so that each screen loads the smallest file that stays sharp. */
   sizes?: string
   className?: string
 }
 
-/** Illustrative project picture (rendered by tools/mockups, sample data only). */
-
-export function ProjectVisual({ project, tilt = true, sizes = '(min-width: 768px) 55vw, 92vw', className = '' }: Props) {
+/** Project picture: a 3D render with sample data (sources in tools/pictures). */
+export function ProjectVisual({ project, tilt = true, sizes = '(min-width: 1400px) 747px, (min-width: 1024px) 52vw, 92vw', className = '' }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const touch = useIsTouch()
   const reduced = useReducedMotion()
@@ -41,7 +40,7 @@ export function ProjectVisual({ project, tilt = true, sizes = '(min-width: 768px
     >
       <img
         src={`/media/projects/${project.image}-1280.webp`}
-        srcSet={`/media/projects/${project.image}-640.webp 640w, /media/projects/${project.image}-1280.webp 1280w`}
+        srcSet={[640, 1280, 1600].map((w) => `/media/projects/${project.image}-${w}.webp ${w}w`).join(', ')}
         sizes={sizes}
         alt={project.imageAlt}
         width={1280}

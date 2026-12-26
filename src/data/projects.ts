@@ -8,7 +8,7 @@ export type Project = {
   points?: string[]
   stats?: { value: string; label: string }[]
   tech: string[]
-  /** Base name in /public/media/projects (<name>-640.webp and <name>-1280.webp). */
+  /** Base name in /public/media/projects (<name>-640.webp, -1280.webp and -1600.webp). */
   image: string
   imageAlt: string
   /** Optional second picture, shown in the expanded project row. */
@@ -37,7 +37,7 @@ export const featured: Project[] = [
     ],
     tech: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'MinIO', 'React', 'TypeScript', 'Vite', 'Docker'],
     image: 'erp',
-    imageAlt: 'Laptop on a desk showing an ERP dashboard with sample data',
+    imageAlt: 'Laptop on a wooden desk showing an ERP dashboard with orders, stock, production and attendance',
   },
   {
     slug: 'adsum',
@@ -58,7 +58,7 @@ export const featured: Project[] = [
     ],
     tech: ['FastAPI', 'React', 'TypeScript', 'WebSocket', 'Raspberry Pi 5', 'RFID', 'systemd'],
     image: 'kiosk',
-    imageAlt: 'Wall-mounted attendance terminal confirming a punch',
+    imageAlt: 'Attendance terminal on a factory wall showing 08:57, a worker photo and the words Punch recorded',
   },
   {
     slug: 'control-panel',
@@ -75,7 +75,7 @@ export const featured: Project[] = [
     stats: [{ value: 'Live', label: 'cp.aashman.in' }],
     tech: ['FastAPI (async)', 'PostgreSQL', 'asyncpg', 'SQLAlchemy', 'Alembic', 'JWT', 'pytest'],
     image: 'panel',
-    imageAlt: 'Monitor showing a device and licence control panel with sample data',
+    imageAlt: 'Desk with a monitor showing the control panel: a list of devices with their licences and status',
     link: 'https://cp.aashman.in',
   },
   {
@@ -96,7 +96,7 @@ export const featured: Project[] = [
     ],
     tech: ['PyTorch', 'CUDA', 'SentencePiece', 'NumPy', 'pytest'],
     image: 'llm',
-    imageAlt: 'Laptop showing a training log, loss curve and generated Marathi text',
+    imageAlt: 'Laptop at night showing model code, a training log, a loss curve and a generated Marathi sentence',
   },
 ]
 
@@ -115,7 +115,7 @@ export const selected: Project[] = [
     ],
     tech: ['Hailo-8', 'YOLOv8', 'CLIP', 'ByteTrack', 'pgvector', 'FastAPI', 'React'],
     image: 'vision',
-    imageAlt: 'Laptop showing camera search results beside a small edge computer and camera',
+    imageAlt: 'Laptop showing camera clips found for “person holding a coffee”, next to a security camera and a small AI computer',
   },
   {
     slug: 'trunna',
@@ -131,8 +131,8 @@ export const selected: Project[] = [
     ],
     tech: ['PyTorch', 'YOLOv8-seg', 'OpenCV', 'ONNX', 'Hailo DFC', 'Raspberry Pi 5'],
     image: 'trunna',
-    imageAlt: 'Four-wheeled field robot aiming a red laser at a weed between crop rows',
-    extraImage: { image: 'robot', imageAlt: 'Top-down field view with crops and weeds outlined and one weed targeted' },
+    imageAlt: 'Four-wheeled field robot aiming a red laser at a weed between two crop rows',
+    extraImage: { image: 'robot', imageAlt: 'Test bench: laptop with crops and weeds outlined from above, next to a seed tray under a small camera' },
   },
   {
     slug: 'dairy-pos',
@@ -148,7 +148,7 @@ export const selected: Project[] = [
     ],
     tech: ['Node.js', 'Express', 'React', 'SQLite', 'Chart.js', 'Python'],
     image: 'pos',
-    imageAlt: 'Point-of-sale screen with a dairy bill and a receipt printer',
+    imageAlt: 'Dairy shop counter with a billing screen, a printed receipt and an RFID customer card',
   },
   {
     slug: 'table-monitoring',
@@ -164,7 +164,7 @@ export const selected: Project[] = [
     ],
     tech: ['Python', 'Hailo-8', 'YOLOv8', 'OpenCV', 'Picamera2', 'Raspberry Pi 5'],
     image: 'table',
-    imageAlt: 'Laptop showing cafe tables marked free, occupied, needing service or dirty',
+    imageAlt: 'Laptop on a cafe counter showing tables marked free, occupied, needing service or dirty',
   },
   {
     slug: 'smart-mirror',
@@ -176,6 +176,6 @@ export const selected: Project[] = [
       'Touch-free smart mirror controlled by hand gestures. A Flask backend processes the camera feed with MediaPipe hand tracking and sends events over Socket.IO to a React kiosk interface, optimised for Raspberry Pi.',
     tech: ['Flask', 'React', 'MediaPipe', 'OpenCV', 'Socket.IO', 'NumPy'],
     image: 'mirror',
-    imageAlt: 'Wall mirror display with clock and schedule, controlled by a hand gesture',
+    imageAlt: 'Smart mirror with clock, weather and schedule; a person in front of it raises a hand',
   },
 ]

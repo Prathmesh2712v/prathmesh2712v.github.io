@@ -1,0 +1,10 @@
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from rooms import *
+start(); world('brown_photostudio_02', .10, 150)
+shell(back=1.05, wall=mat('wall', (.23, .245, .26), .92, bump=.3, bump_scale=240, bump_dist=.0008)); desk(pbr('wood', 'black_walnut_veneer_01', 1.2, rough=.9, coat=.15, coat_rough=.25, bright=1.25), (1.9, .85), (0, .16))
+monitor('screen_panel.png', emit=1.22, loc=(0, .16, 0), rot=-5, tilt=3, height=.085); desk_keyboard((-.03, -.115, .001), -2); mouse((.262, -.105, 0), -9)
+asset('desk_lamp_arm_01', None, (-.645, .43, 0), (0, 0, rad(-50)), .80); asset('potted_plant_04', None, (.475, .33, 0), (0, 0, 2.2), 1.05); mug((.40, .05, 0), -40, (.055, .06, .068)); notebook(loc=(-.42, -.06, 0), rot=8, col=(.16, .045, .02))
+books(18, 24, (.62, .40, 0)); area((-.38, .22, .52), (-.30, .35, 0), .07, 3.2, 2900, 'lamp')
+area((-1.7, -.5, 1.0), (0, .3, .1), (1.0, 1.4), 17, 6400, 'window_left'); area((1.3, .6, 1.5), (.2, 1.0, .5), .5, 7, 3000, 'warm_wall')
+camera((.17, -1.12, .335), (.012, .06, .232), 50, 9, focus=(0, .16, .27))
+render('panel', (1600, 1040), 60, noise=.03)
